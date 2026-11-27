@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essays &amp; Blogs — Hanzhi Zhang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead rise rise-1">
+    <a href="index.html" class="brand"><span class="glyph"></span>Hanzhi Zhang</a>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="essays.html" class="is-active">Essays &amp; Blogs</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </header>
+
+  <p class="research-intro rise rise-2" style="margin-top:1rem">This page keeps some of my essays, the slides from my talks, and notes I took in lectures. If you find a mistake or anything unclear, please feel free to <a href="mailto:hz497@cam.ac.uk">email me</a>.</p>
+
+  <!-- ============ ESSAYS ============ -->
+  <div class="section-head rise rise-2">
+    <span class="section-num">§ III.a</span>
+    <h2 class="section-title">Essays</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <section class="cards rise rise-3">
+
+    <!-- QNM essay -->
+    <a class="card" href="essays/qnm.html">
+      <div class="card-figure">
+        <canvas id="card-qnm" role="img" aria-label="Animation of a black-hole ringdown: the l = m = 2 quasinormal mode spirals out of a Schwarzschild black hole in the equatorial plane, and the panel below shows the damped waveform recorded by a distant observer"></canvas>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Part III Essay · 2026</span>
+        <h3 class="card-title">Quasinormal Modes of Black Holes</h3>
+        <div class="card-meta">Essay examiner: Prof. Harvey Reall</div>
+        <p class="card-desc">An essay on quasinormal modes, written as assessed coursework during my Part III year at Cambridge. Score: 85% (α).</p>
+        <span class="card-cta">Read →</span>
+      </div>
+    </a>
+
+  </section>
+
+  <!-- ============ NOTES & TALKS ============ -->
+  <div class="section-head rise rise-3" style="margin-top:4rem">
+    <span class="section-num">§ III.b</span>
+    <h2 class="section-title">Notes &amp; Talks</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <section class="cards rise rise-4">
+
+    <!-- Journal-club talk: prior volume effect -->
+    <div class="card">
+      <div class="card-figure">
+        <img src="essays/figs/pve-thumb.png" width="901" height="901" loading="lazy" alt="Corner plot of a toy pulsar-timing-array posterior: the marginal posterior of the background amplitude sits about two sigma above the maximum-likelihood value, while one pulsar's red-noise amplitude spreads down to the edge of its log-uniform prior">
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Journal Club Talk · 10.2026</span>
+        <h3 class="card-title"><a class="card-stretch" href="essays/pdf/prior-volume-effect-slides.pdf" target="_blank" rel="noopener">Prior Volume Effect in Bayesian Inference</a></h3>
+        <div class="card-meta">Tsinghua University</div>
+        <p class="card-desc">The prior volume effect is the shift of a marginal posterior away from the best fit when nuisance parameters are integrated out, towards parameter values that leave the nuisance parameters more prior volume to fit the data well. At the Tsinghua journal club I used pulsar timing arrays as the example (<a href="https://arxiv.org/abs/2610.28739" target="_blank" rel="noopener">arXiv:2610.28739</a>) to explain how the log-uniform prior on each pulsar's intrinsic red noise inflates the inferred amplitude of the gravitational-wave background.</p>
+        <span class="card-cta">Slides · PDF ↗</span>
+      </div>
+    </div>
+
+    <!-- AEI internship talk -->
+    <div class="card">
+      <div class="card-figure">
+        <img src="essays/figs/aei-thumb.png" width="901" height="901" loading="lazy" alt="Distribution of the detection statistic D under the null hypothesis: Monte Carlo histogram, Imhof curve, the observed value and the shaded p-value tail, p = 0.348">
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Internship Talk · 09.2025</span>
+        <h3 class="card-title"><a class="card-stretch" href="projects/reports/pta-aei-talk-slides.pdf" target="_blank" rel="noopener">Fourier-Domain Quadratic Statistics in Pulsar Timing Arrays</a></h3>
+        <div class="card-meta">Max Planck Institute for Gravitational Physics (AEI)</div>
+        <p class="card-desc">The talk in which I summarised my research internship at the Max Planck Institute. For details, see the <a href="projects/fourier-pta.html">project page</a>.</p>
+        <span class="card-cta">Slides · PDF ↗</span>
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <span>Cambridge · MMXXVI</span>
+    <span><a href="mailto:hz497@cam.ac.uk">hz497@cam.ac.uk</a></span>
+  </footer>
+
+</div>
+<script src="assets/ringdown.js"></script>
+<script>Ringdown(document.getElementById("card-qnm"));</script>
+</body>
+</html>

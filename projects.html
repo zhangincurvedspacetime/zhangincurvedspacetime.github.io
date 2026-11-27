@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Hanzhi Zhang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead rise rise-1">
+    <a href="index.html" class="brand">
+      <span class="glyph"></span>
+      Hanzhi Zhang
+    </a>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="is-active">Projects</a>
+      <a href="essays.html">Essays &amp; Blogs</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </header>
+
+  <div class="section-head rise rise-2" style="margin-top:1rem">
+    <span class="section-num">§ II</span>
+    <h2 class="section-title">Research Projects</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <p class="research-intro rise rise-2">My research so far has centred on gravitational-wave physics and general relativity. This page collects it, from my first undergraduate research project in computational physics to the three gravitational-wave projects I have worked on since graduating.</p>
+
+  <section class="cards rise rise-3">
+
+    <!-- ============ PROJECT 1 ============ -->
+    <a class="card" href="projects/mean-motion-resonance.html">
+      <div class="card-figure">
+        <!-- two bodies in the 2:1 resonance of the MMR report, animated -->
+        <canvas id="card-mmr" role="img" aria-label="Animation: two small bodies orbit a black hole in a 2:1 mean-motion resonance and line up with it again and again"></canvas>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Research Assistant · 10.2026 – present</span>
+        <h3 class="card-title">Relativistic Mean-Motion Resonance</h3>
+        <div class="card-meta">Tsinghua University — Prof. Huan Yang</div>
+        <p class="card-desc">How two small bodies orbiting a black hole lock into resonance under gravitational self-force, and how their coupling can be read off the gravitational waves they emit.</p>
+        <span class="card-cta">Read more →</span>
+      </div>
+    </a>
+
+    <!-- ============ PROJECT 2 ============ -->
+    <a class="card" href="projects/self-force.html">
+      <div class="card-figure">
+        <!-- zoom-whirl scattering orbit, animated -->
+        <canvas id="card-sf" role="img" aria-label="Animation: a small body falls in from far away, whirls around a black hole twice and escapes"></canvas>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Research Project · 06.2026 – 10.2026</span>
+        <h3 class="card-title">Metric Perturbations of Scattering Orbits with Centre-of-Mass Control</h3>
+        <div class="card-meta">University of Southampton — Prof. Leor Barack</div>
+        <p class="card-desc">How to build the metric perturbation of a body scattering off a black hole with its centre of mass under control, and why at large radius the answer is linear in time.</p>
+        <span class="card-cta">Read more →</span>
+      </div>
+    </a>
+
+    <!-- ============ PROJECT 3 ============ -->
+    <a class="card" href="projects/fourier-pta.html">
+      <div class="card-figure">
+        <!-- a pulsar timing array on a rippling sheet of spacetime (assets/pta-sheet.js) -->
+        <canvas id="card-pta" role="img" aria-label="Animation: pulsars sit on a rippling sheet of spacetime and send pulses across it to the Earth"></canvas>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Internship · 06.2025 – 09.2025</span>
+        <h3 class="card-title">Fourier-Domain Quadratic Statistics in PTAs</h3>
+        <div class="card-meta">Max Planck Institute for Gravitational Physics (AEI) — Dr. Rutger van Haasteren</div>
+        <p class="card-desc">Taking the optimal detection statistic for the gravitational-wave background, and its p-value, into the Fourier domain, so that gamma-ray pulsar timing arrays can use it too.</p>
+        <span class="card-cta">Read more →</span>
+      </div>
+    </a>
+
+    <!-- ============ PROJECT 4 ============ -->
+    <a class="card" href="projects/diamagnetic.html">
+      <div class="card-figure">
+        <!-- a graphite ring floating around the outer edge of the core + shell magnet (assets/levitation.js) -->
+        <canvas id="card-lev" role="img" aria-label="Animation: a graphite ring floats around the outer edge of a two-part magnet and swings from side to side"></canvas>
+      </div>
+      <div class="card-body">
+        <span class="card-kicker">Summer Research · 07.2024 – 09.2024</span>
+        <h3 class="card-title">Optimising Diamagnetic Levitation</h3>
+        <div class="card-meta">University College London — Prof. Peter Barker</div>
+        <p class="card-desc">What shape should a piece of graphite have to float as high as possible above a magnet, or to oscillate sideways as fast as possible? Two optimisations, solved exactly as level sets of the lift and stiffness densities.</p>
+        <span class="card-cta">Read more →</span>
+      </div>
+    </a>
+
+  </section>
+
+  <footer class="footer">
+    <span>Cambridge · MMXXVI</span>
+    <span><a href="mailto:hz497@cam.ac.uk">hz497@cam.ac.uk</a></span>
+  </footer>
+
+</div>
+<script>
+{
+  const C = {ink: "#1a1814", soft: "#3a342c", mute: "#6b6358", rule: "#c8bfae", ox: "#6e1a1f", gold: "#8a6a2e", paper: "#f4efe6"};
+  const PI = Math.PI, TAU = 2 * Math.PI;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fitBox(cv) {
+    const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return {ctx, w, h};
+  }
+  function disc(ctx, x, y, r, fill, ring) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = fill; ctx.fill();
+    if (ring) { ctx.lineWidth = 1.1; ctx.strokeStyle = C.paper; ctx.stroke(); }
+  }
+  function trail(ctx, pts, col, alpha, width) {         // brightens from tail to head
+    const n = pts.length; if (n < 2) return;
+    const chunk = Math.max(1, Math.ceil(n / 40));
+    ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = col;
+    for (let i = 0; i < n - 1; i += chunk) {
+      const j = Math.min(n - 1, i + chunk);
+      ctx.globalAlpha = alpha * (0.04 + 0.96 * j / (n - 1));
+      ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]);
+      for (let k = i + 1; k <= j; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function animate(cv, advance, draw) {
+    let visible = true, last = null;
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; last = null; }, {rootMargin: "60px"}).observe(cv);
+    const loop = ts => {
+      if (visible) { if (last !== null) { advance(Math.min(ts - last, 50) / 1000); draw(); } last = ts; }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+  // Schwarzschild geodesics in Darwin's form r = p/(1 + e cos chi), units M = 1
+  const dtdchi = (c, p, e) => p * p / ((p - 2 - 2 * e * Math.cos(c)) * (1 + e * Math.cos(c)) ** 2) * Math.sqrt(((p - 2) ** 2 - 4 * e * e) / (p - 6 - 2 * e * Math.cos(c)));
+  const dphidchi = (c, p, e) => Math.sqrt(p / (p - 6 - 2 * e * Math.cos(c)));
+  function lookup(T, t) { let lo = 0, hi = T.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] <= t) lo = m; else hi = m; } return lo; }
+
+  /* ---- Mean-motion resonance: the 2:1 example of the MMR report. Inner body on the geodesic p = 10M, e = 0.1,
+          outer body on the circular orbit where 2(Omega_phi1 - Omega_phi2) = Omega_r1 (r2 = 12.9719M),
+          so every line-up happens at the inner body's periapsis ---- */
+  {
+    const cv = document.getElementById("card-mmr");
+    const p = 10, e = 0.1, N = 1200, SPEED = 150, h = TAU / N;
+    const T = new Float64Array(N + 1), PH = new Float64Array(N + 1);
+    for (let i = 1; i <= N; i++) {
+      const a = (i - 1) * h, m = a + h / 2, b = a + h;
+      T[i] = T[i - 1] + h / 6 * (dtdchi(a, p, e) + 4 * dtdchi(m, p, e) + dtdchi(b, p, e));
+      PH[i] = PH[i - 1] + h / 6 * (dphidchi(a, p, e) + 4 * dphidchi(m, p, e) + dphidchi(b, p, e));
+    }
+    const Tr = T[N], dPhi = PH[N], Wr = TAU / Tr, W2 = dPhi / Tr - Wr / 2, R2 = Math.pow(W2, -2 / 3);
+    function inner(t) {
+      const n = Math.floor(t / Tr), tl = t - n * Tr, k = Math.min(lookup(T, tl), N - 1), f = (tl - T[k]) / (T[k + 1] - T[k]);
+      const chi = (k + f) * h, phi = n * dPhi + PH[k] + f * (PH[k + 1] - PH[k]);
+      return [p / (1 + e * Math.cos(chi)), phi];
+    }
+    const S = {t: 0, conj: 0, flash: 0, flashAng: 0};
+    let G;
+    function advance(sec) {
+      S.t += sec * SPEED; S.flash = Math.max(0, S.flash - sec * 0.9);
+      const rel = inner(S.t)[1] - W2 * S.t, k = Math.floor(rel / TAU + 1e-9);
+      if (k > S.conj) { S.conj = k; S.flash = 1; S.flashAng = W2 * S.t; }
+    }
+    function draw() {
+      const {ctx, w, h: H} = G, cx = w / 2, cy = H / 2, s = (Math.min(w, H) / 2 - 8) / (R2 * 1.1);
+      const at = (r, ph) => [cx + s * r * Math.cos(ph), cy - s * r * Math.sin(ph)];
+      ctx.clearRect(0, 0, w, H);
+      ctx.setLineDash([2, 4]); ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, s * R2, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      if (S.flash > 0) {
+        ctx.strokeStyle = "rgba(110,26,31," + (0.75 * S.flash).toFixed(3) + ")"; ctx.lineWidth = 1.4;
+        const [fx, fy] = at(R2 * 1.08, S.flashAng);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(fx, fy); ctx.stroke();
+      }
+      const pin = [], pout = [];
+      for (let i = 0; i <= 60; i++) { const tt = S.t - 300 * (1 - i / 60), [r, ph] = inner(Math.max(tt, -1e9)); pin.push(at(r, ph)); }
+      for (let i = 0; i <= 30; i++) { const tt = S.t - 160 * (1 - i / 30); pout.push(at(R2, W2 * tt)); }
+      trail(ctx, pin, C.soft, 0.75, 1.2);
+      trail(ctx, pout, C.gold, 0.8, 1.2);
+      disc(ctx, cx, cy, s * 2, C.ink);
+      const [r1, p1] = inner(S.t), [x1, y1] = at(r1, p1), [x2, y2] = at(R2, W2 * S.t);
+      disc(ctx, x1, y1, 4, C.ink, true);
+      disc(ctx, x2, y2, 4.6, C.gold, true);
+    }
+    function size() { G = fitBox(cv); draw(); }
+    window.addEventListener("resize", size);
+    S.t = 6 * Tr - 120; S.conj = Math.floor((inner(S.t)[1] - W2 * S.t) / TAU + 1e-9);
+    if (reduce) { S.t = 6 * Tr; S.flash = 1; S.flashAng = W2 * S.t; size(); }
+    else { size(); animate(cv, advance, draw); }
+  }
+
+  /* ---- Black-hole scattering: an unbound geodesic just above the capture threshold (zoom-whirl).
+          p = 6 + 2e + d with e = 1.3, d = 0.046766: E = 1.0458, L = 4.3469 M, periapsis 3.76 M,
+          total deflection 820 degrees, i.e. two whirls before it escapes ---- */
+  {
+    const cv = document.getElementById("card-sf");
+    const e = 1.3, d = 0.046766, REDGE = 19, N = 2400, PASS = 4.6, HOLD = 1.3, VIEW = 13;
+    const p = 6 + 2 * e + d, a = Math.sqrt(d / (4 * e));
+    const uE = Math.asinh(Math.sin(Math.acos((p / REDGE - 1) / e) / 2) / a), hu = 2 * uE / N;
+    // sin(chi/2) = a sinh(u) removes the near-singularity of the whirl at periapsis
+    const rates = u => {
+      const sn = a * Math.sinh(u), c = 1 - 2 * sn * sn, den = d + 4 * e * sn * sn, dchi = 2 * a * Math.cosh(u) / Math.sqrt(1 - sn * sn);
+      return [p * p / ((p - 2 - 2 * e * c) * (1 + e * c) ** 2) * Math.sqrt(((p - 2) ** 2 - 4 * e * e) / den) * dchi, Math.sqrt(p / den) * dchi];
+    };
+    const T = new Float64Array(N + 1), X = new Float64Array(N + 1), Y = new Float64Array(N + 1);
+    let ph = 0;
+    for (let i = 0; i <= N; i++) {
+      const u = -uE + i * hu, sn = a * Math.sinh(u), r = p / (1 + e * (1 - 2 * sn * sn));
+      if (i) { const A = rates(u - hu), B = rates(u - hu / 2), Cc = rates(u); T[i] = T[i - 1] + hu / 6 * (A[0] + 4 * B[0] + Cc[0]); ph += hu / 6 * (A[1] + 4 * B[1] + Cc[1]); }
+      X[i] = r * Math.cos(ph + PI); Y[i] = r * Math.sin(ph + PI);     // enters from the left
+    }
+    const speed = T[N] / PASS;
+    let G, tt = 0, hold = 0;
+    function advance(sec) {
+      if (tt >= T[N]) { hold += sec; if (hold > HOLD) { tt = 0; hold = 0; } return; }
+      tt += sec * speed;
+    }
+    function draw() {
+      const {ctx, w, h: H} = G, cx = w / 2, cy = H / 2, s = Math.min(w, H) / 2 / VIEW;
+      const map = i => [cx + s * X[i], cy - s * Y[i]];
+      ctx.clearRect(0, 0, w, H);
+      const k = lookup(T, Math.min(tt, T[N])), pts = [];
+      for (let i = 0; i <= k; i += 3) pts.push(map(i));
+      pts.push(map(k));
+      const fadeOut = tt >= T[N] ? Math.max(0, 1 - hold / HOLD) : 1;
+      trail(ctx, pts, C.soft, 0.85 * fadeOut, 1.3);
+      disc(ctx, cx, cy, s * 2, C.ink);
+      if (tt < T[N]) { const [x, y] = map(k); disc(ctx, x, y, 4, C.ox, true); }
+    }
+    function size() { G = fitBox(cv); draw(); }
+    window.addEventListener("resize", size);
+    if (reduce) { tt = 0.999 * T[N]; size(); }
+    else { size(); animate(cv, advance, draw); }
+  }
+}
+</script>
+<script src="assets/pta-sheet.js"></script>
+<script>PTASheet(document.getElementById("card-pta"), {elev: 40, fit: "height", zoom: 0.95, dy: 0.05, line: 0.55});
+</script>
+<script src="assets/levitation.js"></script>
+<script>LevitationScene(document.getElementById("card-lev"), {elev: 34, margin: 0.07});
+</script>
+</body>
+</html>

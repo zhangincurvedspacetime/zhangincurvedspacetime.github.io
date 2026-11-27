@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Hanzhi Zhang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .cv .cv-entry-top { gap: 0.25rem 1rem; }
+    .cv .cv-entry-title { min-width: 0; }
+    .cv .cv-entry-date { white-space: nowrap; }
+    .cv .cv-contact a { overflow-wrap: anywhere; }
+    .cv .cv-note { margin: 0.3rem 0 0; }
+    .cv .downloads { margin-top: 3rem; }
+    .cv .cv-more { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oxblood); border-bottom: none; margin-left: 0.45rem; white-space: nowrap; }
+    .cv .cv-more:hover { color: var(--ink); }
+    .cv .cv-math { white-space: nowrap; }
+
+    @media (max-width: 600px) {
+      .cv .cv-entry-top { display: block; }
+      .cv .cv-entry-date { display: block; margin-top: 0.15rem; }
+      .cv .cv-math { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+<div class="page cv">
+  <header class="masthead rise rise-1">
+    <a href="index.html" class="brand"><span class="glyph" aria-hidden="true"></span>Hanzhi Zhang</a>
+    <nav class="primary" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="essays.html">Essays &amp; Blogs</a>
+      <a href="cv.html" class="is-active" aria-current="page">CV</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="cv-header rise rise-2">
+      <h1 class="cv-name">Hanzhi Zhang</h1>
+      <div class="cv-contact">
+        <a href="mailto:hz497@cam.ac.uk">hz497@cam.ac.uk</a><br>
+        <a href="https://www.linkedin.com/in/hans-hanzhi-zhang-98b052375" target="_blank" rel="noopener">LinkedIn</a><br>
+        <a href="https://github.com/Hanzhiphysiks" target="_blank" rel="noopener">github.com/Hanzhiphysiks</a>
+      </div>
+    </div>
+
+    <div class="rise rise-3">
+      <h2>Research Interests</h2>
+      <div class="cv-entry">
+        <p>My research interests lie in the theory–data interface of gravitational-wave physics. On the theory side, I am interested in modelling gravitational-wave sources such as black-hole binaries and ringdown. On the data side, I want to use gravitational-wave and other observations to infer the properties of black holes or test fundamental physics.</p>
+      </div>
+
+      <h2>Education</h2>
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">MASt Mathematics (Part III) · University of Cambridge, St John's College</span>
+          <span class="cv-entry-date">10.2025 – 06.2027 (expected)</span>
+        </div>
+        <div class="cv-entry-sub">Medical intermission due to a heart condition from Easter Term (April) 2026, returning in Lent Term (January) 2027.</div>
+        <p class="cv-note"><strong>Modules Taken.</strong> General Relativity · Black Holes · Numerical Relativity · Astrostatistics · Cosmology · Quantum Field Theory</p>
+        <p class="cv-note"><strong>More Modules Planned upon Return (2026–2027).</strong> Statistical Learning in Practice · Robust Statistics</p>
+        <p class="cv-note"><strong>Part III Essay.</strong> <a href="essays/qnm.html"><em>Quasinormal Modes of Black Holes</em></a> (85%, α · Essay examiner: Prof. Harvey Reall)</p>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">BSc Theoretical Physics · University College London</span>
+          <span class="cv-entry-date">09.2022 – 07.2025</span>
+        </div>
+        <ul class="cv-bullet-tight">
+          <li><strong>Grades.</strong> First-Class Honours with an average of <strong>86%</strong>.</li>
+          <li><strong>Awards.</strong> Ranked <strong>3rd out of 212</strong> students overall, awarded the Dean's List Prize.</li>
+        </ul>
+        <p class="cv-note"><strong>Relevant Modules.</strong> Mathematics for General Relativity (97.80%) · Cosmology (98.73%) · Mathematical Methods (91.39% average)</p>
+      </div>
+
+      <h2>Research Experience and Projects</h2>
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">Relativistic Mean-Motion Resonance under Self-Force <a class="cv-more" href="projects/mean-motion-resonance.html">details →</a></span>
+          <span class="cv-entry-date">10.2026 – present</span>
+        </div>
+        <div class="cv-entry-sub">Tsinghua University · Research Assistant · Supervisor: Prof. Huan Yang</div>
+        <ul>
+          <li>Studying the resonant structure of two small particles orbiting a black hole under gravitational self-force theory, aiming to predict the gravitational-wave signatures of mean-motion resonances.</li>
+          <li>Derived the equations of motion for the resonant angle <i>Ψ</i> under the bodies' self-forces and mutual interaction. At leading order they reduce to a tilted pendulum, <span class="cv-math"><i>Ψ̈</i> = <i>εΛ</i><sub>0</sub> + 2<i>ε</i> ∑<sub><i>p</i></sub> (<i>αV<sub>p</sub></i> sin <i>pΨ</i> + <i>Λ<sub>p</sub></i> cos <i>pΨ</i>)</span>.</li>
+          <li>Using time-reversal parity, identified each term as self or mutual, and conservative or dissipative. Showed that the conservative part of the dynamics is Hamiltonian.</li>
+          <li>Obtained all coefficients from gravitational-wave energy fluxes via black-hole perturbation theory, without metric reconstruction or regularisation, and computed phase portraits to identify the resonant structure.</li>
+          <li>Next: subleading order (capture into and escape from resonance), gravitational-wave signatures, and Kerr.</li>
+        </ul>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">Gravitational Self-Force in Black Hole Scattering <a class="cv-more" href="projects/self-force.html">details →</a></span>
+          <span class="cv-entry-date">07.2026 – 10.2026</span>
+        </div>
+        <div class="cv-entry-sub">Remote · Supervised by Prof. Leor Barack, with Prof. Niels Warburton et al. · <em>Paper in preparation</em></div>
+        <ul>
+          <li>Studied the even-parity dipole metric perturbation of a particle on a hyperbolic orbit around a Schwarzschild black hole. In vacuum it is pure gauge, generated on each side of the worldline by a gauge vector, and it carries the centre-of-mass (CoM) freedom. I focused on its behaviour at large radii.</li>
+          <li>Proved that, among globally regular gauge vectors, the entire CoM freedom is carried by two gauge modes: a static one that shifts the CoM, and one linear in time that boosts it.</li>
+          <li>Proved uniqueness within a polynomial-in-time ansatz: fixing the CoM gives the unique solution.</li>
+          <li>By solving for bases of gauge vectors on both sides of the worldline and matching them through the jump conditions across it, I constructed the solution in closed form and showed that it must be linear in time. This solution is exact for a particle at infinity, with corrections of relative order <i>M</i>/<i>r</i><sub>p</sub> at finite radius.</li>
+          <li>Reconstructed the metric perturbation to provide initial data for the collaborators' numerical simulations.</li>
+        </ul>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">Gravitational-Wave Searches with Pulsar Timing Arrays <a class="cv-more" href="projects/fourier-pta.html">details →</a></span>
+          <span class="cv-entry-date">06.2025 – 09.2025</span>
+        </div>
+        <div class="cv-entry-sub">Max Planck Institute for Gravitational Physics (AEI) · Supervisor: Dr. Rutger van Haasteren</div>
+        <p class="cv-note"><em>PTAs detect a gravitational-wave background through cross-correlated timing residuals. Dr. van Haasteren derived the optimal quadratic statistic and its p-value in the time domain. Gamma-ray pulsars lack reliable arrival times, so my project moved the pipeline to the Fourier domain.</em></p>
+        <ul>
+          <li>Derived the optimal detection statistic in terms of Fourier coefficients alone, and reduced its dimension by projecting onto the low-rank support of the quadratic filter (thin SVD).</li>
+          <li>Computed <i>p</i>-values from the generalised &chi;<sup>2</sup> null distribution (Imhof's method), averaged over MCMC posterior samples of the noise hyperparameters.</li>
+          <li>Implemented the prior covariance <i>&phi;</i> directly in the Fourier domain, removing the dependence on <code>nanograv/enterprise</code> (validated against it), so the whole pipeline is Fourier-native.</li>
+          <li>Applied the Python pipeline to 35 gamma-ray pulsars and found no significant Hellings–Downs correlation.</li>
+        </ul>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">Optimising Diamagnetic Levitation <a class="cv-more" href="projects/diamagnetic.html">details →</a></span>
+          <span class="cv-entry-date">07.2024 – 09.2024</span>
+        </div>
+        <div class="cv-entry-sub">University College London · Supervisor: Prof. Peter Barker</div>
+        <ul>
+          <li>Studied how to shape a diamagnetic body so that it levitates highest above a given permanent magnet, or oscillates horizontally fastest. I used a cylindrical core with an oppositely magnetised shell as the example.</li>
+          <li>Computed the magnetic field from the magnetic scalar potential, obtained by a Green's-function integral over the magnet.</li>
+          <li>Constructed vertical force and horizontal frequency densities, whose volume integrals give the magnetic lift and the oscillation frequency.</li>
+          <li>Solved both shape optimisations with Lagrange multipliers: the highest-floating shape is a lens-shaped ring above the core–shell junction, the fastest-oscillating one a ring hugging the magnet's outer edge.</li>
+        </ul>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">Multi-Body Problem and Lagrangian Points</span>
+          <span class="cv-entry-date">04.2024</span>
+        </div>
+        <div class="cv-entry-sub">University College London · Undergraduate Coursework · Project examiner: Prof. David Bowler</div>
+        <ul>
+          <li>Used numerical methods to solve the stable two-body and three-body gravitational problems, including the Earth–Moon–Sun system, with Velocity-Verlet and fourth-order Runge–Kutta methods.</li>
+          <li>Analysed the accuracy and stability of the Velocity-Verlet and fourth-order Runge–Kutta methods.</li>
+          <li>Proved that there are five Lagrangian points and analysed the stability of each.</li>
+          <li>Investigated how the mass ratios affect the stability.</li>
+        </ul>
+      </div>
+
+      <h2>Selected Academic Activities &amp; Awards</h2>
+      <div class="cv-entry">
+        <ul>
+          <li><strong>Journal Club Talk (Tsinghua University).</strong> <a href="essays/pdf/prior-volume-effect-slides.pdf" target="_blank" rel="noopener"><em>Prior Volume Effect in Bayesian Inference</em></a> · Oct. 2026.</li>
+          <li><strong>Summer School.</strong> <a href="https://webhomes.maths.ed.ac.uk/~scolling/StAR_School.html" target="_blank" rel="noopener">StAR (St Andrews Relativity) School</a>, University of St Andrews · Jul. 2026. Completed an intensive PhD-level summer school in mathematical general relativity, with lectures and problem sessions on 3+1 formulations and local well-posedness of the Einstein equations, black-hole uniqueness, the Einstein constraint equations, and waves on Schwarzschild and Kerr spacetimes.</li>
+          <li><strong>Research Talk (MPI AEI).</strong> <a href="projects/reports/pta-aei-talk-slides.pdf" target="_blank" rel="noopener"><em>Fourier-Domain Quadratic Statistics in Pulsar Timing Arrays</em></a> · Sep. 2025.</li>
+          <li><a href="https://www.ucl.ac.uk/mathematical-physical-sciences/about/faculty-prizes/deans-list-commendees" target="_blank" rel="noopener"><strong>Dean's List Award</strong></a> (University College London). Awarded to the top 5% of graduates · Jul. 2025.</li>
+          <li><strong>British Physics Olympiad (BPhO), 2022.</strong> Top Gold (approximately top 1.5%) · Feb. 2022.</li>
+        </ul>
+      </div>
+
+      <h2>Additional Experience</h2>
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">Physics and Mathematics Tutor · <a href="https://www.visionacademy.uk" target="_blank" rel="noopener">Vision Education</a></span>
+          <span class="cv-entry-date">07.2024 – present</span>
+        </div>
+        <p class="cv-note">Work as a part-time tutor, teaching A-Level and undergraduate mathematics and physics, preparing high-school students for mathematics and physics competitions, and supervising Extended Project Qualification (EPQ) projects.</p>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-top">
+          <span class="cv-entry-title">President · Mathematics and Physics Workshop, Dalian Ealing International School</span>
+          <span class="cv-entry-date">2021</span>
+        </div>
+        <p class="cv-note">Founded a club for maths and physics in high school. The club evolved into weekly sessions where participants selected and shared topics in mathematics or physics through presentations and discussions.</p>
+      </div>
+
+      <h2>Relevant Skills</h2>
+      <div class="cv-entry cv-skills">
+        <p><strong>Computational Physics.</strong> Stochastic calculus, numerical analysis.</p>
+        <p><strong>Data Analysis.</strong> Bayesian modelling, Gaussian processes, sampling methods, regression methods.</p>
+        <p><strong>Coding.</strong> Python · Mathematica · LaTeX.</p>
+        <p><strong>Teaching.</strong> Part-time A-Level and undergraduate tutor.</p>
+      </div>
+
+      <h2>Interests</h2>
+      <div class="cv-entry">
+        <p><strong>Fencing (épée).</strong> Anchor for the UCL fencing team. Gold medal in the London Region All-Weapon Team Competition 2024, and bronze medal in the Leon Paul Autumn Open D/E/U Competition 2024.</p>
+        <p><strong>Poetry.</strong> Amateur prose poet.</p>
+      </div>
+
+      <div class="downloads">
+        <a class="download-link" href="CV_Hanzhi_Zhang.pdf" download>Download CV (PDF) ↓</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Cambridge · MMXXVI</span>
+    <span><a href="mailto:hz497@cam.ac.uk">hz497@cam.ac.uk</a></span>
+  </footer>
+</div>
+</body>
+</html>
