@@ -69,7 +69,7 @@
       const sh = circle(25, -LM - 0.3, 64, 0), c0 = proj(0, 0, -LM - 0.3, [0, 0, 0]);
       const rx = Math.max(...sh.map(p => Math.abs(p[0] - c0[0])));
       const g0 = ctx.createRadialGradient(c0[0], c0[1], 0, c0[0], c0[1], rx);
-      g0.addColorStop(0, "rgba(26,24,20,0.22)"); g0.addColorStop(0.75, "rgba(26,24,20,0.10)"); g0.addColorStop(1, "rgba(26,24,20,0)");
+      g0.addColorStop(0, "rgba(0,0,0,0.12)"); g0.addColorStop(0.75, "rgba(0,0,0,0.05)"); g0.addColorStop(1, "rgba(0,0,0,0)");
       ctx.beginPath(); polyPath(sh); ctx.fillStyle = g0; ctx.fill();
       /* side wall of the shell, strip by strip */
       const N = 96;
@@ -81,24 +81,24 @@
         const p = [proj(R2 * Math.cos(a0), R2 * Math.sin(a0), 0, [0, 0, 0]), proj(R2 * Math.cos(a1), R2 * Math.sin(a1), 0, [0, 0, 0]),
                    proj(R2 * Math.cos(a1), R2 * Math.sin(a1), -LM, [0, 0, 0]), proj(R2 * Math.cos(a0), R2 * Math.sin(a0), -LM, [0, 0, 0])];
         ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for (let m = 1; m < 4; m++) ctx.lineTo(p[m][0], p[m][1]); ctx.closePath();
-        const col = shade([72, 96, 108], n, view, 0.10, 0.42); ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.7; ctx.fill(); ctx.stroke();
+        const col = shade([76, 100, 122], n, view, 0.10, 0.42); ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.7; ctx.fill(); ctx.stroke();
       }
       /* top face: shell (south up) and core (north up) */
       const up = [0, 0, 1], vtop = nrm([cam[0], cam[1], cam[2]]);
       const outer = circle(R2, 0, 120, 0), inner = circle(R1, 0, 90, 0);
-      ctx.beginPath(); polyPath(outer); polyPath(inner, true); ctx.fillStyle = shade([104, 130, 142], up, vtop, 0.06, 0.55); ctx.fill();
-      ctx.beginPath(); polyPath(inner); ctx.fillStyle = shade([168, 74, 66], up, vtop, 0.06, 0.55); ctx.fill();
-      ctx.lineWidth = Math.max(0.6, W / 700); ctx.strokeStyle = "rgba(26,24,20,0.55)";
+      ctx.beginPath(); polyPath(outer); polyPath(inner, true); ctx.fillStyle = shade([112, 138, 160], up, vtop, 0.06, 0.55); ctx.fill();
+      ctx.beginPath(); polyPath(inner); ctx.fillStyle = shade([190, 70, 58], up, vtop, 0.06, 0.55); ctx.fill();
+      ctx.lineWidth = Math.max(0.6, W / 700); ctx.strokeStyle = "rgba(0,0,0,0.5)";
       ctx.beginPath(); polyPath(outer); ctx.stroke(); ctx.beginPath(); polyPath(inner); ctx.stroke();
       if (o.labels) {
-        ctx.font = `italic ${Math.max(12, Math.min(16, W / 40))}px "EB Garamond", Georgia, serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillStyle = "rgba(247,242,232,0.85)"; proj(0, 0, 0, P); ctx.fillText("N", P[0], P[1]);
+        ctx.font = `${Math.max(12, Math.min(16, W / 40))}px "New CM", "Latin Modern Roman", Georgia, serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255,255,255,0.9)"; proj(0, 0, 0, P); ctx.fillText("N", P[0], P[1]);
         proj(0, -15, 0, P); ctx.fillText("S", P[0], P[1]);
       }
       /* the ring's shadow where it hangs over the top face */
       ctx.save(); ctx.beginPath(); polyPath(outer); ctx.clip();
       ctx.beginPath(); polyPath(circle(RING[1][0], 0, 120, xo)); polyPath(circle(RING[0][0], 0, 120, xo), true);
-      ctx.fillStyle = "rgba(20,18,16,0.32)"; ctx.fill(); ctx.restore();
+      ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.fill(); ctx.restore();
       /* the ring: quads of the surface of revolution, back-face culled and drawn far to near */
       const n = SEC.length; quads.length = 0;
       for (let i = 0; i <= NPHI; i++) {
@@ -113,7 +113,7 @@
           const vv = [cam[0] - pc[0], cam[1] - pc[1], cam[2] - pc[2]];
           if (nn[0] * vv[0] + nn[1] * vv[1] + nn[2] * vv[2] <= 0) continue;
           const a = V[i][j], b = V[i + 1][j], d = V[i + 1][jn], e = V[i][jn];
-          quads.push({p: [a, b, d, e], z: a[2] + b[2] + d[2] + e[2], col: shade([58, 56, 54], nn, nrm(vv), 0.32, 0.30)});
+          quads.push({p: [a, b, d, e], z: a[2] + b[2] + d[2] + e[2], col: shade([56, 56, 56], nn, nrm(vv), 0.32, 0.30)});
         }
       }
       quads.sort((u, v) => v.z - u.z);

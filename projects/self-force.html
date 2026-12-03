@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Metric Perturbations of Scattering Orbits with Centre-of-Mass Control — Hanzhi Zhang</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/cmweb-book.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
 window.MathJax = {
@@ -368,8 +366,8 @@ window.MathJax = {
 
 <script>
 {
-  const C = {ink: "#1a1814", soft: "#3a342c", mute: "#6b6358", rule: "#c8bfae", ox: "#6e1a1f", paper: "#f4efe6"};
-  const SERIF = '"EB Garamond", Georgia, serif';
+  const C = {ink: "#111", soft: "#444", mute: "#666", rule: "#bbb", ox: "#b5543c", paper: "#fff"};
+  const SERIF = '"New CM", "Latin Modern Roman", Georgia, serif';
   const PI = Math.PI, TAU = 2 * Math.PI;
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -515,7 +513,7 @@ window.MathJax = {
       for (let i = 0; i <= N; i += 6) { const [u, v] = map([X[i], Y[i]]); if (i) ctx.lineTo(u, v); else ctx.moveTo(u, v); }
       ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
       const fs = Math.max(12, Math.min(15, w / 42));
-      ctx.font = `italic ${fs}px ${SERIF}`; ctx.fillStyle = C.mute; ctx.textBaseline = "middle";
+      ctx.font = `${fs}px ${SERIF}`; ctx.fillStyle = C.mute; ctx.textBaseline = "middle";
       const [sx, sy] = map([X[0], Y[0]]), [ex, ey] = map([X[N], Y[N]]);
       ctx.textAlign = "left"; ctx.fillText("in from ∞", sx + 2, sy - 14);
       ctx.textAlign = "right"; ctx.fillText("out to ∞", ex - 2, ey + 18);
