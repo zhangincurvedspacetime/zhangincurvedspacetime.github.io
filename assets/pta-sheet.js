@@ -38,7 +38,7 @@
 
   const LIGHT = (() => { const l = [-0.55, 0.35, 0.75], n = Math.hypot(...l); return l.map(c => c / n); })();
   const SHADE = Array.from({length: LEVELS}, (_, l) => {
-    const s = l / (LEVELS - 1), lo = [184, 195, 176], hi = [251, 248, 240];
+    const s = l / (LEVELS - 1), lo = [196, 198, 201], hi = [253, 253, 253];
     return `rgb(${lo.map((c, k) => Math.round(c + (hi[k] - c) * s)).join(",")})`;
   });
 
@@ -119,7 +119,7 @@
           if (pen) mesh.lineTo(SX[k], SY[k]); else { mesh.moveTo(SX[k], SY[k]); pen = true; }
         }
       }
-      octx.strokeStyle = "rgba(52,92,70,0.6)"; octx.lineWidth = o.line; octx.stroke(mesh);
+      octx.strokeStyle = "rgba(60,60,60,0.45)"; octx.lineWidth = o.line; octx.stroke(mesh);
       /* fade the rim, then the far side */
       const [x0, x1, y0, y1] = rim(), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, ax = (x1 - x0) / 2, ay = (y1 - y0) / 2;
       octx.save(); octx.globalCompositeOperation = "destination-in";
@@ -145,7 +145,7 @@
       const vx = P3[0] - c[0], vy = P3[1] - c[1], len = Math.hypot(vx, vy); if (len < 1) return;
       const nx = -vy / len, ny = vx / len, wb = 0.4 * r, wt = 2.3 * r, alpha = b[2] < -0.12 ? 0.2 : 0.5;
       const g = ctx.createLinearGradient(c[0], c[1], P3[0], P3[1]);
-      g.addColorStop(0, `rgba(110,26,31,${alpha})`); g.addColorStop(1, "rgba(110,26,31,0)");
+      g.addColorStop(0, `rgba(214,39,40,${alpha})`); g.addColorStop(1, "rgba(214,39,40,0)");
       ctx.beginPath(); ctx.moveTo(c[0] + nx * wb, c[1] + ny * wb); ctx.lineTo(P3[0] + nx * wt, P3[1] + ny * wt);
       ctx.lineTo(P3[0] - nx * wt, P3[1] - ny * wt); ctx.lineTo(c[0] - nx * wb, c[1] - ny * wb); ctx.closePath();
       ctx.fillStyle = g; ctx.fill();
@@ -161,7 +161,7 @@
       const unit = F / CAM_R;                                   // px per world unit at the centre
       /* pulse paths over the sheet */
       ctx.lineCap = "round"; ctx.lineJoin = "round";
-      ctx.strokeStyle = "rgba(138,106,46,0.78)"; ctx.lineWidth = Math.max(1, 0.012 * unit);
+      ctx.strokeStyle = "rgba(31,119,180,0.8)"; ctx.lineWidth = Math.max(1, 0.012 * unit);
       for (const p of PSR) {
         ctx.beginPath();
         for (let k = 0; k <= 40; k++) {
@@ -180,15 +180,15 @@
           proj(x, y, height(x, y, tg) + 0.004, P3);
           if (k) ctx.lineTo(P3[0], P3[1]); else ctx.moveTo(P3[0], P3[1]);
         }
-        ctx.strokeStyle = `rgba(138,106,46,${(0.45 * (1 - age / RING_LIFE)).toFixed(3)})`; ctx.lineWidth = Math.max(1, 0.01 * unit); ctx.stroke();
+        ctx.strokeStyle = `rgba(31,119,180,${(0.45 * (1 - age / RING_LIFE)).toFixed(3)})`; ctx.lineWidth = Math.max(1, 0.01 * unit); ctx.stroke();
       }
       /* pulses in flight */
       for (const q of pulses) {
         const p = PSR[q.i], x = p.x * (1 - q.s), y = p.y * (1 - q.s);
         proj(x, y, height(x, y, tg) + 0.012, P3);
         const r = Math.max(1.6, 0.022 * F / P3[2]);
-        ctx.beginPath(); ctx.arc(P3[0], P3[1], 2.2 * r, 0, TAU); ctx.fillStyle = "rgba(196,150,62,0.22)"; ctx.fill();
-        ctx.beginPath(); ctx.arc(P3[0], P3[1], r, 0, TAU); ctx.fillStyle = "#a27a2c"; ctx.fill();
+        ctx.beginPath(); ctx.arc(P3[0], P3[1], 2.2 * r, 0, TAU); ctx.fillStyle = "rgba(31,119,180,0.2)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(P3[0], P3[1], r, 0, TAU); ctx.fillStyle = "#1f77b4"; ctx.fill();
       }
       /* bodies, far to near: soft shadow on the sheet, beams, sphere */
       const bodies = PSR.map(p => ({p, x: p.x, y: p.y, r: R_PSR})).concat([{p: null, x: 0, y: 0, r: R_EARTH}]);
@@ -199,24 +199,24 @@
       bodies.sort((u, v) => v.c[2] - u.c[2]);
       for (const B of bodies) {
         ctx.beginPath(); ctx.ellipse(B.g[0], B.g[1], 1.25 * B.rpx, 1.25 * B.rpx * se, 0, 0, TAU);
-        ctx.fillStyle = "rgba(34,44,36,0.16)"; ctx.fill();
+        ctx.fillStyle = "rgba(0,0,0,0.13)"; ctx.fill();
         if (B.p) {
           const phi = B.p.phi0 + TAU * t / B.p.P;
           beam(B.p, 1, phi, B.c, B.rpx); beam(B.p, -1, phi, B.c, B.rpx);
-          sphere(B.c[0], B.c[1], B.rpx, "#8a8274", "#2e2a24", "#141210");
+          sphere(B.c[0], B.c[1], B.rpx, "#8c8c8c", "#2b2b2b", "#111");
         } else {
           sphere(B.c[0], B.c[1], B.rpx, "#c4d8e6", "#4d7699", "#1d3550");
           if (o.labels) {
-            ctx.font = `italic ${Math.max(12, Math.min(15, W / 46))}px "EB Garamond", Georgia, serif`;
-            ctx.fillStyle = "#3a342c"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+            ctx.font = `${Math.max(12, Math.min(15, W / 46))}px "New CM", "Latin Modern Roman", Georgia, serif`;
+            ctx.fillStyle = "#222"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
             ctx.fillText("Earth", B.c[0] + B.rpx + 7, B.c[1] + 1);
           }
         }
       }
       if (o.labels) {
         const p = bodies.find(B => B.p === PSR[0]);
-        ctx.font = `italic ${Math.max(12, Math.min(15, W / 46))}px "EB Garamond", Georgia, serif`;
-        ctx.fillStyle = "#3a342c"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.font = `${Math.max(12, Math.min(15, W / 46))}px "New CM", "Latin Modern Roman", Georgia, serif`;
+        ctx.fillStyle = "#222"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
         ctx.fillText("pulsar", p.c[0] - p.rpx - 8, p.c[1] + 1);
       }
     }

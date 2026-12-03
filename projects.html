@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects — Hanzhi Zhang</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/cmweb-book.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -105,7 +103,7 @@
 </div>
 <script>
 {
-  const C = {ink: "#1a1814", soft: "#3a342c", mute: "#6b6358", rule: "#c8bfae", ox: "#6e1a1f", gold: "#8a6a2e", paper: "#f4efe6"};
+  const C = {ink: "#222", soft: "#444", mute: "#666", rule: "#bbb", ox: "#b5543c", gold: "#b8860b", paper: "#fff", navy: "#1e3a66"};
   const PI = Math.PI, TAU = 2 * Math.PI;
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function fitBox(cv) {
@@ -177,7 +175,7 @@
       ctx.setLineDash([2, 4]); ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(cx, cy, s * R2, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
       if (S.flash > 0) {
-        ctx.strokeStyle = "rgba(110,26,31," + (0.75 * S.flash).toFixed(3) + ")"; ctx.lineWidth = 1.4;
+        ctx.strokeStyle = "rgba(30,58,102," + (0.75 * S.flash).toFixed(3) + ")"; ctx.lineWidth = 1.4;
         const [fx, fy] = at(R2 * 1.08, S.flashAng);
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(fx, fy); ctx.stroke();
       }

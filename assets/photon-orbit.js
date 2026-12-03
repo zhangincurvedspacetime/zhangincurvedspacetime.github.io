@@ -59,7 +59,7 @@
     const re = Math.sqrt(rp * rp + a * a), rpol = rp;
     const ry = Math.sqrt((rpol * si) ** 2 + (re * ci) ** 2);
     const g = ctx.createRadialGradient(cx - 0.3 * S * re, cy - 0.35 * S * ry, 0.1 * S, cx, cy, S * re * 1.05);
-    g.addColorStop(0, "#4a3a30"); g.addColorStop(0.6, "#1f1a16"); g.addColorStop(1, "#0f0c0a");
+    g.addColorStop(0, "#383838"); g.addColorStop(0.6, "#1c1c1c"); g.addColorStop(1, "#0b0b0b");
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.ellipse(cx, cy, S * re, S * ry, 0, 0, 2 * Math.PI); ctx.fill();
   }
@@ -84,10 +84,10 @@
     ctx.clearRect(0, 0, W, H);
     /* spin axis */
     const top = project(0, 0, 2.95, rot), bot = project(0, 0, -2.95, rot);
-    ctx.strokeStyle = "rgba(124,113,97,.55)"; ctx.lineWidth = 1; ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = "rgba(102,102,102,.55)"; ctx.lineWidth = 1; ctx.setLineDash([4, 5]);
     ctx.beginPath(); ctx.moveTo(bot[0], bot[1]); ctx.lineTo(top[0], top[1]); ctx.stroke(); ctx.setLineDash([]);
     /* sense of rotation: small arrowed arc around the top of the axis */
-    ctx.strokeStyle = "rgba(124,113,97,.8)"; ctx.beginPath();
+    ctx.strokeStyle = "rgba(102,102,102,.8)"; ctx.beginPath();
     const ax = top[0], ay = top[1] + 8, arx = 12, ary = 12 * ci + 1.5;
     ctx.ellipse(ax, ay, arx, ary, 0, 0.2 * Math.PI, 1.55 * Math.PI); ctx.stroke();
     const ex = ax + arx * Math.cos(1.55 * Math.PI), ey = ay + ary * Math.sin(1.55 * Math.PI);
@@ -99,11 +99,11 @@
     while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (T[mid] <= tl) lo = mid; else hi = mid; }
     k = lo;
     const TRAIL = 70 * M;
-    const ghost = (i, d) => ["rgba(58,52,44," + (d >= 0 ? 0.16 : 0.07) + ")", 0.8];
+    const ghost = (i, d) => ["rgba(17,17,17," + (d >= 0 ? 0.16 : 0.07) + ")", 0.8];
     const trail = (i, d) => {
       const age = tl - T[i]; if (age < 0 || age > TRAIL) return null;
       const f = 1 - age / TRAIL, al = (d >= 0 ? 0.95 : 0.4) * f;
-      return ["rgba(110,26,31," + al.toFixed(3) + ")", 0.6 + 1.8 * f];
+      return ["rgba(181,84,60," + al.toFixed(3) + ")", 0.6 + 1.8 * f];
     };
     const k0 = Math.max(0, k - PER * 3);
     segs(0, N, false, rot, ghost); segs(k0, k, false, rot, trail);
@@ -111,7 +111,7 @@
     segs(0, N, true, rot, ghost); segs(k0, k, true, rot, trail);
     const ph = project(X[k], Y[k], Z[k], rot);
     if (ph[2] >= 0 || Math.hypot(ph[0] - cx, ph[1] - cy) > S * 1.75) {
-      ctx.fillStyle = "#6e1a1f"; ctx.beginPath(); ctx.arc(ph[0], ph[1], 3.2, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = "#b5543c"; ctx.beginPath(); ctx.arc(ph[0], ph[1], 3.2, 0, 2 * Math.PI); ctx.fill();
     }
   }
 
